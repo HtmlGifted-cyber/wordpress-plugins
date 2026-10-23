@@ -1,0 +1,19 @@
+# WordPress Plugins
+
+Free WordPress plugins by Jeremy A. Henry ([@HtmlGifted-cyber](https://github.com/HtmlGifted-cyber)). Licensed GPL-2.0-or-later, like WordPress itself.
+
+| Plugin | What it does |
+|---|---|
+| [Office Mail Connector](office-mail-connector/) | Connects WordPress to ordinary IMAP/SMTP mailboxes so a team can read and answer department email (support@, sales@...) inside the WordPress dashboard, with each mailbox assigned to a user or a role. |
+
+## Installing a plugin
+
+1. Download this repository (Code → Download ZIP) and unzip it.
+2. Zip the plugin's own folder (for example `office-mail-connector/`).
+3. In WordPress: Plugins → Add New → Upload Plugin, choose that zip, then Activate.
+
+Each plugin folder has its own README and installation notes.
+
+## Security
+
+Mailbox passwords are stored encrypted with your site's own secret keys (`wp-config.php` salts) and are never sent to the browser. Please report security problems privately through a GitHub security advisory rather than a public issue.

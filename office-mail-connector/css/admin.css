@@ -1,0 +1,200 @@
+/* Office Mail Connector - Admin Styles v1.1.2 */
+
+.omc-dashboard {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.omc-card {
+    background: #fff;
+    border: 1px solid #c3c4c7;
+    padding: 20px;
+    border-radius: 4px;
+    box-shadow: 0 1px 1px rgba(0,0,0,.04);
+}
+
+.omc-card h2 {
+    margin-top: 0;
+    font-size: 1.3em;
+}
+
+.omc-card code {
+    background: #f0f0f1;
+    padding: 2px 6px;
+    border-radius: 3px;
+}
+
+.omc-card .button {
+    margin-right: 10px;
+    margin-top: 10px;
+}
+
+#omc-mailbox-list tr:hover {
+    background: #f0f6fc;
+}
+
+.omc-status-dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 5px;
+}
+
+.omc-status-green { background: #00a32a; }
+.omc-status-red { background: #d63638; }
+.omc-status-yellow { background: #dba617; }
+
+.omc-email-preview {
+    max-height: 200px;
+    overflow-y: auto;
+    background: #f6f7f7;
+    padding: 10px;
+    border: 1px solid #dcdcde;
+    margin-top: 10px;
+}
+
+/* Inbox Viewer Styles */
+
+.omc-inbox-layout {
+    display: flex;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.omc-inbox-sidebar {
+    width: 250px;
+    flex-shrink: 0;
+    background: #fff;
+    border: 1px solid #c3c4c7;
+    border-radius: 4px;
+    padding: 15px;
+}
+
+.omc-inbox-sidebar h3 {
+    margin-top: 0;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #dcdcde;
+}
+
+.omc-mailbox-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.omc-mailbox-list li {
+    margin: 0;
+    border-bottom: 1px solid #f0f0f1;
+}
+
+.omc-mailbox-list li a {
+    display: block;
+    padding: 10px;
+    text-decoration: none;
+    color: #1d2327;
+}
+
+.omc-mailbox-list li a:hover,
+.omc-mailbox-list li.active a {
+    background: #f0f6fc;
+}
+
+.omc-mailbox-list li.active a {
+    border-left: 3px solid #2271b1;
+}
+
+.omc-mailbox-email {
+    display: block;
+    font-size: 11px;
+    color: #646970;
+    margin-top: 2px;
+}
+
+.omc-inbox-main {
+    flex: 1;
+    background: #fff;
+    border: 1px solid #c3c4c7;
+    border-radius: 4px;
+    padding: 20px;
+    min-height: 500px;
+}
+
+.omc-email-list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #dcdcde;
+}
+
+.omc-email-list-header h2 {
+    margin: 0;
+}
+
+.omc-email-count {
+    font-size: 14px;
+    color: #646970;
+    font-weight: normal;
+}
+
+.omc-email-table tr.unread {
+    background: #f0f6fc;
+    font-weight: 600;
+}
+
+.omc-email-table tr.unread td {
+    font-weight: 600;
+}
+
+.omc-email-table tr.read {
+    background: #fff;
+}
+
+.omc-email-read {
+    max-width: 800px;
+}
+
+.omc-email-header {
+    border-bottom: 1px solid #dcdcde;
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+}
+
+.omc-email-header h2 {
+    margin: 15px 0 10px;
+}
+
+.omc-email-meta {
+    color: #646970;
+    font-size: 13px;
+}
+
+.omc-email-meta p {
+    margin: 3px 0;
+}
+
+.omc-email-body {
+    line-height: 1.6;
+    padding: 15px 0;
+    border-bottom: 1px solid #dcdcde;
+    margin-bottom: 20px;
+}
+
+.omc-email-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.omc-empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: #646970;
+}
+
+.omc-empty-state p {
+    font-size: 16px;
+}
