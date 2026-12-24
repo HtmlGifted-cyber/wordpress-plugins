@@ -8,6 +8,7 @@ Free WordPress plugins by Jeremy A. Henry ([@HtmlGifted-cyber](https://github.co
 | [LLMS Index Manager](llms-index-manager/) | Generates and refreshes a lightweight public llms.txt from approved WordPress content. |
 | [Traffic Clarity](traffic-clarity/) | Separates claimed crawlers and automation from unclassified requests and reports likely-human engagement by source. |
 | [Link Health Manager](link-health-manager/) | Reports broken internal links and redirect chains from public posts and pages, with bounded scans and no automatic edits. |
+| [Update Watch](update-watch/) | Records plugin, theme and core changes and compares read-only health observations before and after updates. |
 
 ## Installing a plugin
 
