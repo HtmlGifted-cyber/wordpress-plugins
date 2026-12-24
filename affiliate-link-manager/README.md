@@ -1,0 +1,10 @@
+# Affiliate Link Manager 1.0.0
+By Jeremy A. Henry / HtmlGifted-cyber. GPL-2.0-or-later (LICENSE).
+
+Install on an isolated staging WordPress site first; upload the plugin ZIP and activate. Open **Tools → Affiliate Links**. Create a catalog record for a relationship you actually have, choose the exact merchant-provided URL, save and copy the individual shortcode into a block or page. Manage the existing record there; disable it to suppress rendering, or delete it to remove it and its counters. The link is direct, no redirect/shortener or automatic substitution. Every rendered link has a visible adjacent commission disclosure and link relationship attributes.
+
+Optional measurement is never required: first administrator turns it on, then each visitor independently opts in per rendered link. Nothing is stored in browser storage. DNT/GPC are honored on both sides. Only managed ID and UTC day/count are stored locally, with a 90-day retention period, daily cleanup on WordPress cron and when events arrive, and 100,000 signal/day cap per link. Up to 100 links are allowed. Counts do not equal buyers, visits or commissions. Host/CDN logs and the merchant's own tracking are independent. You must maintain appropriate site privacy policies and affiliate disclosures.
+
+URL checks prohibit local/reserved DNS suffixes, numeric IPs, userinfo, unsupported schemes and nonstandard ports. DNS resolution/network validation is intentionally not used: site owners verify the actual merchant destination independently. No claims that URLs are safe or that the plugin provides bot/security protection. Clear page caches when changing catalog/measurement settings.
+
+Tests: sandbox-integration.php is gated by a sandbox constant and uses fictional data only. browser-test.mjs exercises the client in a mocked DOM and checks the exact request body/options; it does not measure real behavior or issue network requests. Test with WordPress 7.2/PHP 8.3, no external services contacted. Only per-site single-site operation has been tested; not claiming multisite network activation or third-party theme compatibility.
