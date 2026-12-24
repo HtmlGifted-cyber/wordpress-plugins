@@ -1,0 +1,43 @@
+'use strict';
+const assert = require('node:assert/strict');
+const vm = require('node:vm');
+const fs = require('node:fs');
+const path = require('node:path');
+const code = fs.readFileSync(path.join(__dirname,'..','traffic-clarity.js'),'utf8');
+let count = 0;
+const check = (fn,label)=>{fn();count++;console.log('PASS: '+label);};
+function launch({referrer='',href='https://example.invalid/',endpoint='https://example.invalid/wp-json/traffic-clarity/v1/event',goals=true,privacy={},visibility='visible'}={}) {
+  const calls=[], listeners={};
+  class Element { closest(selector) {return selector==='.traffic-clarity-goal'?this:null;} }
+  const document = {referrer,visibilityState:visibility,addEventListener:(n,f)=>listeners[n]=f};
+  const location = new URL(href);
+  const context = {window:{location,hgTrafficClarity:{endpoint,goals}},document,navigator:privacy,fetch:(url,opts)=>{calls.push({url,opts,payload:JSON.parse(opts.body)});return Promise.resolve({});},URL,URLSearchParams,Element,Set};
+  vm.runInNewContext(code,context);
+  const trigger=(name,trusted,target)=>listeners[name]?.({isTrusted:trusted,target});
+  return {calls,trigger,document,Element};
+}
+let r=launch({referrer:'https://chatgpt.com/private?key=fiction'});
+check(()=>assert.deepEqual(r.calls.map(c=>c.payload),[{metric:'browser',source:'ai'}]),'only fixed-category payload');
+r.trigger('keydown',false);
+check(()=>assert.equal(r.calls.length,1),'synthetic input ignored');
+r.trigger('keydown',true);r.trigger('pointerdown',true);
+check(()=>assert.deepEqual(r.calls.map(c=>c.payload.metric),['browser','engaged']),'trusted engagement counted once');
+r.trigger('click',true,new r.Element());r.trigger('click',true,new r.Element());
+check(()=>assert.deepEqual(r.calls.map(c=>c.payload.metric),['browser','engaged','goal']),'marked goal counted once');
+check(()=>assert.equal(r.calls[0].opts.referrerPolicy,'no-referrer'),'no full referrer sent by fetch');
+r=launch({goals:false});r.trigger('click',true,new r.Element());
+check(()=>assert.deepEqual(r.calls.map(c=>c.payload.metric),['browser','engaged']),'goals disabled');
+r=launch({privacy:{globalPrivacyControl:true}});check(()=>assert.equal(r.calls.length,0),'GPC respected');
+r=launch({privacy:{doNotTrack:'1'}});check(()=>assert.equal(r.calls.length,0),'DNT respected');
+r=launch({privacy:{webdriver:true}});check(()=>assert.equal(r.calls.length,0),'webdriver not classified as engaged human');
+r=launch({endpoint:'https://other.invalid/event'});check(()=>assert.equal(r.calls.length,0),'cross-origin endpoint ignored');
+r=launch({visibility:'hidden'});check(()=>assert.equal(r.calls.length,0),'hidden page not marked loaded');
+r.document.visibilityState='visible';r.trigger('visibilitychange',true);
+check(()=>assert.equal(r.calls[0].payload.metric,'browser'),'visibility triggers browser load');
+r=launch({href:'https://example.invalid/?utm_medium=paid_social&utm_campaign=private'});check(()=>assert.equal(r.calls[0].payload.source,'paid'),'campaign category only');
+r=launch({referrer:'https://www.google.com/search?secret=fiction'});check(()=>assert.equal(r.calls[0].payload.source,'search'),'search category');
+r=launch({referrer:'https://google.com.evil.invalid/'});check(()=>assert.equal(r.calls[0].payload.source,'other'),'false domain suffix rejected');
+r=launch({referrer:'https://www.reddit.com/r/fiction'});check(()=>assert.equal(r.calls[0].payload.source,'social'),'social category');
+r=launch({href:'https://example.invalid/?utm_medium=email'});check(()=>assert.equal(r.calls[0].payload.source,'email'),'email category');
+r=launch({referrer:'https://example.invalid/offer/'});check(()=>assert.equal(r.calls[0].payload.source,'internal'),'internal category');
+console.log('PASS: '+count+' browser collector checks');
