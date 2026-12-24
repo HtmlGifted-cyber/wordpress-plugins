@@ -9,6 +9,10 @@ Free WordPress plugins by Jeremy A. Henry ([@HtmlGifted-cyber](https://github.co
 | [Traffic Clarity](traffic-clarity/) | Separates claimed crawlers and automation from unclassified requests and reports likely-human engagement by source. |
 | [Link Health Manager](link-health-manager/) | Reports broken internal links and redirect chains from public posts and pages, with bounded scans and no automatic edits. |
 | [Update Watch](update-watch/) | Records plugin, theme and core changes and compares read-only health observations before and after updates. |
+| [Book Catalog Manager](book-catalog-manager/) | Builds a published-book catalog with covers, series ordering and purchase links. |
+| [Inquiry Monitor](inquiry-monitor/) | Tracks supported contact-form outcomes and WordPress mail events without recording message contents. |
+| [Affiliate Link Manager](affiliate-link-manager/) | Organizes genuine affiliate links with clear disclosures and opt-in anonymous click measurement. |
+| [Local Service Desk](local-service-desk/) | Lists service areas and handles private quote inquiries, estimates and follow-up dates. |
 
 ## Installing a plugin
 
