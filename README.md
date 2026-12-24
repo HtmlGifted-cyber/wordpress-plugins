@@ -5,6 +5,7 @@ Free WordPress plugins by Jeremy A. Henry ([@HtmlGifted-cyber](https://github.co
 | Plugin | What it does |
 |---|---|
 | [Office Mail Connector](office-mail-connector/) | Connects WordPress to ordinary IMAP/SMTP mailboxes so a team can read and answer department email (support@, sales@...) inside the WordPress dashboard, with each mailbox assigned to a user or a role. |
+| [LLMS Index Manager](llms-index-manager/) | Generates and refreshes a lightweight public llms.txt from approved WordPress content. |
 
 ## Installing a plugin
 
