@@ -1,0 +1,23 @@
+.hg-bcm-catalog { margin: 1.5rem 0; }
+.hg-bcm-catalog .hg-bcm-filter { display:flex; flex-wrap:wrap; gap:.65rem; align-items:center; margin-bottom:1rem; }
+.hg-bcm-catalog .hg-bcm-filter select { max-width:100%; }
+.hg-bcm-catalog .hg-bcm-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.25rem; }
+.hg-bcm-catalog.hg-bcm-columns-2 .hg-bcm-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.hg-bcm-catalog.hg-bcm-columns-4 .hg-bcm-grid { grid-template-columns:repeat(4,minmax(0,1fr)); }
+.hg-bcm-catalog .hg-bcm-card { border:1px solid currentColor; border-radius:.5rem; padding:1rem; min-width:0; overflow-wrap:anywhere; display:flex; flex-direction:column; gap:.65rem; }
+.hg-bcm-catalog .hg-bcm-card h3, .hg-bcm-catalog .hg-bcm-card p { margin:0; }
+.hg-bcm-catalog .hg-bcm-cover { text-align:center; }
+.hg-bcm-catalog .hg-bcm-cover img { max-width:100%; max-height:320px; width:auto; height:auto; object-fit:contain; margin:0 auto; }
+.hg-bcm-catalog .hg-bcm-details summary { cursor:pointer; font-weight:600; text-decoration:underline; }
+.hg-bcm-catalog .hg-bcm-details p { margin:.6rem 0; }
+.hg-bcm-catalog .hg-bcm-purchase { margin-top:auto !important; padding-top:.5rem; }
+.hg-bcm-catalog .hg-bcm-purchase a { font-weight:600; text-decoration:underline; }
+.hg-bcm-catalog .hg-bcm-pagination { display:flex; flex-wrap:wrap; gap:1rem; align-items:center; margin-top:1rem; }
+.hg-bcm-catalog :focus-visible { outline:2px solid currentColor; outline-offset:3px; }
+.hg-bcm-catalog .screen-reader-text { clip:rect(1px,1px,1px,1px); clip-path:inset(50%); height:1px; width:1px; overflow:hidden; position:absolute!important; white-space:nowrap; }
+@media (max-width: 800px) {
+  .hg-bcm-catalog .hg-bcm-grid, .hg-bcm-catalog.hg-bcm-columns-4 .hg-bcm-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 520px) {
+  .hg-bcm-catalog .hg-bcm-grid, .hg-bcm-catalog.hg-bcm-columns-2 .hg-bcm-grid, .hg-bcm-catalog.hg-bcm-columns-4 .hg-bcm-grid { grid-template-columns:minmax(0,1fr); }
+}
